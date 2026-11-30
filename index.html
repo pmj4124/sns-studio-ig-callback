@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>인스타그램 연결 중…</title>
+<p>SNS 콘텐츠 스튜디오로 돌아가는 중입니다…</p>
+<script>
+  // 메타 로그인에서 받은 code·state를 이 PC에서 도는 SNS 콘텐츠 스튜디오로 그대로 넘긴다.
+  // 메타의 통합 로그인은 https 주소만 받아서 이 페이지가 중간에서 이어 준다. 다른 일은 하지 않는다.
+  location.replace('http://localhost:4001/api/celeb-shorts/instagram/callback' + location.search);
+</script>
+</html>
