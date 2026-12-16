@@ -4,10 +4,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>인스타그램 연결 중…</title>
-<p>SNS 콘텐츠 스튜디오로 돌아가는 중입니다…</p>
+<p>연결한 프로그램으로 돌아가는 중입니다…</p>
 <script>
-  // 메타 로그인에서 받은 code·state를 이 PC에서 도는 SNS 콘텐츠 스튜디오로 그대로 넘긴다.
+  // 메타 로그인에서 받은 code·state를 이 PC에서 도는 프로그램으로 그대로 넘긴다.
   // 메타의 통합 로그인은 https 주소만 받아서 이 페이지가 중간에서 이어 준다. 다른 일은 하지 않는다.
-  location.replace('http://localhost:4001/api/celeb-shorts/instagram/callback' + location.search);
+  // state가 'fe.'로 시작하면 1교시에듀 관리자 사이트(숏츠 발행), 아니면 SNS 콘텐츠 스튜디오.
+  var state = new URLSearchParams(location.search).get('state') || '';
+  var to = state.indexOf('fe.') === 0
+    ? 'http://127.0.0.1:3010/shorts-upload-callback'
+    : 'http://localhost:4001/api/celeb-shorts/instagram/callback';
+  location.replace(to + location.search);
 </script>
 </html>
